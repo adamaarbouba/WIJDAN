@@ -1,72 +1,99 @@
 # Bootstrap Guide
 
-Quick instructions for spinning up services locally with Docker.
+Step-by-step instructions for running the WIJDAN project locally or inside Docker.
 
 ---
 
 ## 1. Initial Setup
 
-Ensure your local environment configuration exists:
+### Configuration
+Create your local environment file:
 
 ```bash
 cp .env.example .env
 ```
 
-Ensure `AIRFLOW_UID` matches your host user ID (run `id -u` on Linux):
+Ensure `AIRFLOW_UID` matches your host user ID (Linux):
 ```bash
 echo "AIRFLOW_UID=$(id -u)" >> .env
 ```
 
----
-
-## 2. Running Jupyter for EDA & Experimentation
-
-To start **only** the JupyterLab container with all dependencies (`pandas`, `scikit-learn`, `matplotlib`, `seaborn`, etc.) without starting the rest of the Airflow services:
-
+### Local Python Environment (Recommended for Streamlit & Notebooks)
 ```bash
-docker compose up --build jupyter
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-- Open in browser: **[http://localhost:8888](http://localhost:8888)**
-- All changes made in the browser are synced in real time to your local `./notebook/` directory.
-- Data is available at `data/student_mental_health.csv` (or `/opt/airflow/data/student_mental_health.csv`).
+---
 
-To run it in the background:
+## 2. Running the Streamlit App
+
+Run the interactive dashboard locally:
+
+```bash
+streamlit run app.py
+```
+
+- Web interface: **http://localhost:8501**
+- Features: Real-time risk prediction, probability distribution table, and model evaluation metrics.
+
+---
+
+## 3. Running Apache Airflow (Docker Stack)
+
+Start the Airflow orchestration services (scheduler, webserver, Postgres):
+
+```bash
+docker compose up -d --build
+```
+
+- **Airflow Web UI:** **http://localhost:8080**
+- **Default Credentials:** `airflow` / `airflow` (or `admin` / `admin`)
+- **DAG Name:** `student_mental_health_dag`
+
+### Triggering the Pipeline via CLI
+```bash
+docker compose exec airflow-webserver airflow dags trigger student_mental_health_dag
+```
+
+The pipeline runs 4 sequential tasks:
+1. `preparation_donnees`: Splits raw dataset into train/test sets.
+2. `pretraitement`: Builds and fits the ColumnTransformer preprocessing pipeline.
+3. `entrainement`: Trains the tuned Logistic Regression classifier.
+4. `evaluation_modele`: Computes test metrics, writes `reports/evaluation_metrics.txt`, and exports `models/mental_health_pipeline.joblib`.
+
+---
+
+## 4. Running JupyterLab (EDA & Model Experiments)
+
+To start the standalone Jupyter container:
+
 ```bash
 docker compose up -d --build jupyter
 ```
 
-To stop it:
+- Open in browser: **http://localhost:8888**
+- Notebook location: `notebook/ML.ipynb`
+
+To stop Jupyter:
 ```bash
 docker compose stop jupyter
 ```
 
 ---
 
-## 3. Running the Full Stack (Airflow + Postgres)
-
-When you are ready to orchestrate DAGs:
-
-```bash
-docker compose up -d --build
-```
-
-- **Airflow Webserver:** [http://localhost:8080](http://localhost:8080)
-- **Default Credentials:** Defined in `.env` (`AIRFLOW_DB_USER` / `AIRFLOW_DB_PASSWORD`)
-
----
-
-## 4. Teardown & Maintenance
+## 5. Teardown & Maintenance
 
 - View container logs:
   ```bash
-  docker compose logs -f jupyter
+  docker compose logs -f
   ```
 - Stop all services:
   ```bash
   docker compose down
   ```
-- Stop and remove volumes (reset database):
+- Reset database and delete volumes:
   ```bash
   docker compose down -v
   ```
