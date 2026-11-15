@@ -16,4 +16,10 @@ def preprocess_data():
         ("cat", Pipeline([("imp", SimpleImputer(strategy="most_frequent")), ("ohe", OneHotEncoder(handle_unknown="ignore", sparse_output=False))]), X_tr.select_dtypes(exclude="number").columns),
     ])
 
-    joblib.dump((prep.fit(X_tr), prep.transform(X_tr), y_tr, prep.transform(X_te), y_te), f"{TMP}_prep.joblib")
+    joblib.dump((
+        prep.fit(X_tr), 
+        prep.transform(X_tr), 
+        y_tr, 
+        prep.transform(X_te), 
+        y_te), 
+        f"{TMP}_prep.joblib")

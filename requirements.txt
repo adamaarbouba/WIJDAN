@@ -4,3 +4,4 @@ joblib
 matplotlib
 seaborn
 jupyterlab
+streamlit
