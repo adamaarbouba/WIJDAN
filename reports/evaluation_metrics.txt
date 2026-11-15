@@ -1,0 +1,11 @@
+Test Accuracy: 0.7525
+
+              precision    recall  f1-score   support
+
+        High       0.81      0.82      0.82       136
+         Low       0.81      0.81      0.81       132
+      Medium       0.63      0.62      0.63       132
+
+    accuracy                           0.75       400
+   macro avg       0.75      0.75      0.75       400
+weighted avg       0.75      0.75      0.75       400
