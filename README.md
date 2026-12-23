@@ -1,4 +1,4 @@
-# WIJDAN — Student Mental Health Risk Prediction
+# WIJDAN: Student Mental Health Risk Prediction
 
 WIJDAN is an end-to-end Machine Learning project designed to analyze student lifestyle, academic, and psychosocial factors to predict mental health risk levels (`Low`, `Medium`, `High`).
 

@@ -7,7 +7,7 @@ A structured, multi-feature classification dataset for predicting mental health 
 ## Problem Statement
 
 ### Context
-University students face a confluence of stressors — academic pressure, financial strain, social isolation, irregular sleep, and lifestyle disruptions — that place them at disproportionately high risk for mental health challenges. Despite growing awareness, early identification of at-risk students remains difficult due to the multifactorial nature of mental wellbeing.
+University students face a confluence of stressors, academic pressure, financial strain, social isolation, irregular sleep, and lifestyle disruptions, that place them at disproportionately high risk for mental health challenges. Despite growing awareness, early identification of at-risk students remains difficult due to the multifactorial nature of mental wellbeing.
 
 ### Objective
 Build a machine learning model that predicts the mental health risk level (`Low`, `Medium`, `High`) of a university student based on behavioral, academic, lifestyle, and psychosocial features collected through a simulated student survey.
@@ -49,7 +49,7 @@ Mental health conditions affect approximately 1 in 3 university students globall
 | `Part_Time_Job` | binary | Whether student holds a part-time job | Yes, No |
 | `Diet_Quality` | categorical | Self-reported diet quality | Poor, Average, Good |
 | `Previous_Mental_Health_History` | binary | Prior diagnosed mental health condition | Yes, No |
-| `Mental_Health_Risk` | categorical | TARGET — predicted risk level | Low, Medium, High |
+| `Mental_Health_Risk` | categorical | TARGET, predicted risk level | Low, Medium, High |
 
 ---
 
@@ -59,7 +59,7 @@ The target variable is derived from a weighted risk score using the following lo
 
 - **High risk indicators:** Low sleep (<6h), high financial stress (>7), prior mental health history, low GPA, high social media use, poor diet, part-time job.
 - **Low risk indicators:** Adequate sleep (7–8h), high family support, active lifestyle, good diet, high attendance, strong GPA.
-- Risk is not purely deterministic — realistic noise is added to reflect real-world variability.
+- Risk is not purely deterministic, realistic noise is added to reflect real-world variability.
 
 Class distribution is balanced: ~33% each (`Low`, `Medium`, `High`).
 
